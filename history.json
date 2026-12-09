@@ -3094,12 +3094,16 @@
   "YYZ-CDG-2027-01-19": {
     "consecutive_failures": 0,
     "failure_alert_sent": false,
-    "last_checked": "2026-12-09T07:09:32.860156+00:00",
+    "last_checked": "2026-12-09T07:09:52.412021+00:00",
     "last_price": 375,
     "under_target": true,
     "price_log": [
       {
         "date": "2026-12-09T07:09:32.860156+00:00",
+        "price": 375
+      },
+      {
+        "date": "2026-12-09T07:09:52.412021+00:00",
         "price": 375
       }
     ]
