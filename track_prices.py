@@ -116,39 +116,56 @@ def save_history(history):
         json.dump(history, f, indent=2)
 
 
+
 def get_best_price(origin, destination, departure_date, return_date, currency):
-    """
-    Query Travelpayouts week-matrix for the cheapest fare within a 7-day
-    window centered on the given departure/return dates.
-    """
+    url = "https://api.travelpayouts.com/aviasales/v3/prices_for_dates"
+
     params = {
-        "currency": currency,
         "origin": origin,
         "destination": destination,
-        "depart_date": departure_date,
-        "show_to_affiliates": "true",
+        "departure_at": departure_date,
+        "currency": currency.lower(),
+        "one_way": "false" if return_date else "true",
+        "sorting": "price",
+        "direct": "false",
+        "limit": 100,
         "token": TRAVELPAYOUTS_TOKEN,
     }
-    if return_date:
-        params["return_date"] = return_date
 
-    resp = requests.get(WEEK_MATRIX_URL, params=params, timeout=30)
+    if return_date:
+        params["return_at"] = return_date
+
+    resp = requests.get(url, params=params, timeout=30)
     resp.raise_for_status()
     data = resp.json()
 
     if not data.get("success") or not data.get("data"):
         return None
 
-    entries = data["data"]
-    if isinstance(entries, dict):
-        entries = list(entries.values())
+    fares = [
+        f for f in data["data"]
+        if f.get("price") is not None
+        and str(f.get("departure_at") or "")[:10] == departure_date
+        and (
+            str(f.get("return_at") or "")[:10] == return_date
+            if return_date else not f.get("return_at")
+        )
+    ]
 
-    best = None
-    for entry in entries:
-        value = entry.get("value")
-        if value is not None and (best is None or value < best["value"]):
-            best = entry
-    return best
+    if not fares:
+        return None
+
+    best = min(fares, key=lambda f: f["price"])
+
+    return {
+        "value": best["price"],
+        "depart_date": best.get("departure_at"),
+        "return_date": best.get("return_at"),
+        "airline": best.get("airline"),
+        "gate": best.get("gate"),
+        "transfers": best.get("transfers"),
+        "approximate": False,
+    }
 
 
 def get_cheapest_month_price(origin, destination, currency):
