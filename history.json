@@ -3092,10 +3092,16 @@
     ]
   },
   "YYZ-CDG-2027-01-19": {
-    "consecutive_failures": 1,
-    "last_error_type": "api_error",
-    "last_error": "HTTPError: 400 Client Error: Bad Request for url: https://api.travelpayouts.com/v2/prices/week-matrix?currency=cad&origin=YYZ&destination=CDG&depart_date=2027-01-19&show_to_affiliates=true&token=***",
-    "last_error_at": "2026-12-09T07:05:23.717268+00:00",
-    "failing_since": "2026-12-09T07:05:23.717268+00:00"
+    "consecutive_failures": 0,
+    "failure_alert_sent": false,
+    "last_checked": "2026-12-09T07:09:32.860156+00:00",
+    "last_price": 375,
+    "under_target": true,
+    "price_log": [
+      {
+        "date": "2026-12-09T07:09:32.860156+00:00",
+        "price": 375
+      }
+    ]
   }
 }
