@@ -6,10 +6,10 @@ routes:
   return_date: ''
   target_price: 450
   currency: cad
-- name: TRT TO TYO
+- name: TORONTO TO TOKYO
   origin: YYZ
   destination: NRT
-  departure_date: '2026-02-01'
-  return_date: '2026-02-18'
-  target_price: 750.0
+  departure_date: '2026-02-08'
+  return_date: '2026-02-10'
+  target_price: 1500.0
   currency: cad
