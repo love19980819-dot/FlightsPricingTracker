@@ -3094,8 +3094,8 @@
   "YYZ-CDG-2027-01-19": {
     "consecutive_failures": 0,
     "failure_alert_sent": false,
-    "last_checked": "2026-12-10T00:08:03.051177+00:00",
-    "last_price": 375,
+    "last_checked": "2026-12-10T14:31:17.405396+00:00",
+    "last_price": 385,
     "under_target": true,
     "price_log": [
       {
@@ -3109,18 +3109,26 @@
       {
         "date": "2026-12-10T00:08:03.051177+00:00",
         "price": 375
+      },
+      {
+        "date": "2026-12-10T14:31:17.405396+00:00",
+        "price": 385
       }
     ]
   },
   "YYZ-NRT-2026-02-08": {
     "consecutive_failures": 0,
     "failure_alert_sent": false,
-    "last_checked": "2026-12-10T00:08:03.051177+00:00",
+    "last_checked": "2026-12-10T14:31:17.405396+00:00",
     "last_price": 864,
     "under_target": true,
     "price_log": [
       {
         "date": "2026-12-10T00:08:03.051177+00:00",
+        "price": 864
+      },
+      {
+        "date": "2026-12-10T14:31:17.405396+00:00",
         "price": 864
       }
     ]
