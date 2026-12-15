@@ -1,11 +1,4 @@
 routes:
-- name: Toronto to Paris
-  origin: YYZ
-  destination: CDG
-  departure_date: '2027-01-19'
-  return_date: ''
-  target_price: 450
-  currency: cad
 - name: TORONTO TO TOKYO
   origin: YYZ
   destination: NRT
