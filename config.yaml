@@ -1,8 +1,1 @@
-routes:
-- name: TORONTO TO TOKYO
-  origin: YYZ
-  destination: NRT
-  departure_date: '2026-02-08'
-  return_date: '2026-02-10'
-  target_price: 1500.0
-  currency: cad
+routes: []
